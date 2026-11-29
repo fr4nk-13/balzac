@@ -58,7 +58,6 @@ Built a site with balzac? Open a pull request to add it here.
 
 - [ ] Tests (yes, yes, test-driven development 🤗)
 - [ ] A release on opam
-- [ ] Copy hidden files such as `.nojekyll` from `content/`
 - [ ] Clean the output folder, so that deleted pages do not stay in it
 - [ ] Reload the browser when `serve` rebuilds the site
 - [ ] A `--base-url` option on `build`, to publish to several addresses
