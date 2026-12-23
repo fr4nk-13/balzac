@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>The theme of this site · balzac</title>
+        
+        <meta name="description" content="What the templates, the stylesheet and the scripts of this site add to your pages.">
+        
+        <link rel="stylesheet" href="https://fr4nk-13.github.io/balzac/style.css">
+        <link rel="alternate" type="application/rss+xml" title="balzac blog" href="https://fr4nk-13.github.io/balzac/feed.xml">
+        <script src="https://fr4nk-13.github.io/balzac/site.js"></script>
+        <script defer
+            src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"
+            integrity="sha384-RH2xi4eIQ/gjtbs9fUXM68sLSi99C7ZWBRX1vDrVv6GQXRibxXLbwO2NGZB74MbU"
+            crossorigin="anonymous"></script>
+        <script defer
+            src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/ocaml.min.js"
+            integrity="sha384-Ox9CQ7lFdK85QgO6+LBGHukeEXutfvnC8BSMg78nFV2OqScEbL4inhxDrfcAFdmO"
+            crossorigin="anonymous"></script>
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+
+        <header class="site-header">
+            <div class="wrap site-header-inner">
+                <a class="brand" href="https://fr4nk-13.github.io/balzac/">
+                    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+                        <path class="brand-nib" d="M25 3 C14 6 8 14 7 25 l5-5 c6-1 11-6 13-17z"/>
+                        <path class="brand-stem" d="M4 29 L15 15"/>
+                    </svg>
+                    <span>balzac</span>
+                </a>
+                <nav class="site-nav" aria-label="Main">
+                    <a href="https://fr4nk-13.github.io/balzac/articles.html">Guide</a>
+                    <a href="https://fr4nk-13.github.io/balzac/blog.html">Blog</a>
+                    <a href="https://fr4nk-13.github.io/balzac/tags.html">Tags</a>
+                    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch between light and dark theme" hidden>
+                        <svg viewBox="0 0 20 20" aria-hidden="true">
+                            <circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M10 2.75a7.25 7.25 0 0 0 0 14.5z" fill="currentColor"/>
+                        </svg>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main id="main" class="site-main">
+            
+<div class="wrap article-page">
+    <a class="button button-back" href="https://fr4nk-13.github.io/balzac/articles.html">
+        <span aria-hidden="true">&larr;</span> Back
+    </a>
+
+    <div class="article-layout">
+        <article class="article">
+            <header class="article-header">
+                <h1>The theme of this site</h1>
+                
+                
+                <p class="hashtags">
+                    <svg class="hashtags-icon" viewBox="0 0 20 20" aria-hidden="true">
+                        <path d="M3 3h6.5l7.5 7.5-6.5 6.5L3 9.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                        <circle cx="6.75" cy="6.75" r="1.25" fill="currentColor"/>
+                    </svg>
+                    <a href="https://fr4nk-13.github.io/balzac/tags.html#tag-templates">#templates</a><a href="https://fr4nk-13.github.io/balzac/tags.html#tag-theme">#theme</a>
+                </p>
+                
+            </header>
+
+            <div class="prose">
+                <p>balzac has no theme of its own: it only runs your templates. This site,
+which is <code>examples/blog</code> in the sources, comes with templates, a
+stylesheet and two small scripts that you can copy as a starting point.</p>
+<p>This page shows what they give you.</p>
+<h2 id="light-and-dark"><a class="anchor" aria-hidden="true" href="#light-and-dark"></a>Light and dark</h2>
+<p>The button at the right of the menu switches between the dark and the
+light colours. Dark is the default, and the choice is remembered by the
+browser.</p>
+<h2 id="table-of-contents"><a class="anchor" aria-hidden="true" href="#table-of-contents"></a>Table of contents</h2>
+<p>On a wide screen, an article shows an &quot;On this page&quot; list next to its
+text. <code>toc.js</code> builds it from the <code>##</code> and <code>###</code> headings, and marks the
+one you are reading. It stays hidden when a page has fewer than two
+headings.</p>
+<p>Each heading also shows a mark when you point at it: a link to that
+heading, ready to be copied.</p>
+<h2 id="code-blocks"><a class="anchor" aria-hidden="true" href="#code-blocks"></a>Code blocks</h2>
+<p>A code block shows the name of its language, and is coloured by
+<a href="https://highlightjs.org/">highlight.js</a>:</p>
+<pre><code class="language-ocaml">let ( let* ) = Option.bind
+
+let ratio a b =
+  let* x = int_of_string_opt a in
+  let* y = int_of_string_opt b in
+  if y = 0 then None else Some (x / y)
+</code></pre>
+<p>highlight.js is loaded from a CDN in <code>templates/base.html</code>. Its main file
+knows the most common languages, such as Bash, HTML, YAML, Python or
+Rust. Any other language needs one more <code>&lt;script&gt;</code> line, which is how
+OCaml is added on this site.</p>
+<div class="callout orange">
+<p><strong>Careful.</strong> Without a network, or without JavaScript, the code is still
+shown, in one colour.</p>
+</div>
+<h2 id="callouts"><a class="anchor" aria-hidden="true" href="#callouts"></a>Callouts</h2>
+<p>A callout is a block that stands out from the text. There are four
+colours:</p>
+<div class="callout blue">
+<p><strong>Blue.</strong> For a definition or a piece of information.</p>
+</div>
+<div class="callout green">
+<p><strong>Green.</strong> For a tip, or something to remember.</p>
+</div>
+<div class="callout orange">
+<p><strong>Orange.</strong> For something to be careful about.</p>
+</div>
+<div class="callout red">
+<p><strong>Red.</strong> For a pitfall or an error.</p>
+</div>
+<p>A callout is a <code>&lt;div&gt;</code> written in the Markdown file. The empty lines
+around its content are required, so that the Markdown inside is
+converted:</p>
+<pre><code class="language-markdown">&lt;div class=&quot;callout red&quot;&gt;
+
+**Red.** For a pitfall or an *error*.
+
+&lt;/div&gt;
+</code></pre>
+<p>The colours are <code>red</code>, <code>orange</code>, <code>green</code> and <code>blue</code>.</p>
+<div class="callout">
+<p>Without a colour, a callout takes the one of the theme.</p>
+</div>
+<h2 id="quotes"><a class="anchor" aria-hidden="true" href="#quotes"></a>Quotes</h2>
+<p>A Markdown quote is shown as a note:</p>
+<blockquote>
+<p>Put quotes around dates in the front matter.</p>
+</blockquote>
+<h2 id="tables"><a class="anchor" aria-hidden="true" href="#tables"></a>Tables</h2>
+<div role="region"><table>
+<tr>
+<th>Law</th>
+<th>Equality</th>
+</tr>
+<tr>
+<td>Left identity</td>
+<td><code>bind (return x) f = f x</code></td>
+</tr>
+<tr>
+<td>Right identity</td>
+<td><code>bind m return = m</code></td>
+</tr>
+<tr>
+<td>Associativity</td>
+<td><code>bind (bind m f) g = bind m (fun x -&gt; bind (f x) g)</code></td>
+</tr>
+</table></div><p>On a narrow screen, a table that is too wide scrolls sideways instead of
+breaking the page.</p>
+
+            </div>
+        </article>
+
+        <aside class="toc" id="toc" hidden>
+            <h2 id="toc-title">On this page</h2>
+            <nav aria-labelledby="toc-title">
+                <ol></ol>
+            </nav>
+        </aside>
+    </div>
+</div>
+
+        </main>
+
+        <footer class="site-footer">
+            <div class="wrap site-footer-inner">
+                <p>
+                    Built with
+                    <a class="footer-brand" href="https://github.com/fr4nk-13/balzac">
+                        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+                            <path class="brand-nib" d="M25 3 C14 6 8 14 7 25 l5-5 c6-1 11-6 13-17z"/>
+                            <path class="brand-stem" d="M4 29 L15 15"/>
+                        </svg>balzac</a>
+                </p>
+                <p class="footer-links">
+                    <a class="footer-feed" href="https://fr4nk-13.github.io/balzac/feed.xml">
+                        <svg viewBox="0 0 20 20" aria-hidden="true">
+                            <circle cx="4.5" cy="15.5" r="2" fill="currentColor"/>
+                            <path d="M3 9a8 8 0 0 1 8 8M3 3a14 14 0 0 1 14 14" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"/>
+                        </svg>RSS</a>
+                    <a href="#main">Back to top</a>
+                </p>
+            </div>
+        </footer>
+
+        
+<script src="https://fr4nk-13.github.io/balzac/toc.js" defer></script>
+
+    </body>
+</html>
+
+
+
+
+

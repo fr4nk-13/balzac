@@ -17,6 +17,11 @@
   --code-head: #29224d;
   --note: #1f1940;
 
+  --red: #f2848d;
+  --orange: #f5b963;
+  --green: #7ed69b;
+  --blue: #7db6f5;
+
   --syn-keyword: #a99cf5;
   --syn-string: #f5b963;
   --syn-value: #6fd0dc;
@@ -46,6 +51,11 @@
   --code: #f1effb;
   --code-head: #dcd8f2;
   --note: #e0dcf5;
+
+  --red: #b3261e;
+  --orange: #a8540a;
+  --green: #1f7a3d;
+  --blue: #1d5fb8;
 
   --syn-keyword: #4a3aa8;
   --syn-string: #a8540a;
@@ -615,6 +625,42 @@ p.hero-text {
 }
 
 .prose blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+/* Callouts: <div class="callout red">, with orange, green or blue as
+   the other colours. Leave an empty line after the opening tag and
+   before the closing one, so that the Markdown inside is converted. */
+.prose .callout {
+  --callout: var(--primary);
+  margin-block: 1rem;
+  padding: 1rem 1.25rem 1rem 1rem;
+  background: color-mix(in srgb, var(--callout) 14%, var(--sheet));
+  border-left: 0.6rem solid var(--callout);
+  border-radius: 6px;
+}
+
+.prose .callout.red {
+  --callout: var(--red);
+}
+
+.prose .callout.orange {
+  --callout: var(--orange);
+}
+
+.prose .callout.green {
+  --callout: var(--green);
+}
+
+.prose .callout.blue {
+  --callout: var(--blue);
+}
+
+.prose .callout > :first-child {
+  margin-top: 0;
+}
+
+.prose .callout > :last-child {
   margin-bottom: 0;
 }
 
