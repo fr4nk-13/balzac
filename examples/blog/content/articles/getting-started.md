@@ -23,6 +23,24 @@ dune install
 
 After that, the `balzac` command is available in your opam switch.
 
+## Start from a ready-made site
+
+The quickest way to a real site is
+[balzac-starter](https://github.com/fr4nk-13/balzac-starter): a theme, a
+blog, a tags page, an RSS feed, a sitemap, and a GitHub Action that
+publishes the site on GitHub Pages. You can
+[see it online](https://fr4nk-13.github.io/balzac-starter/).
+
+On GitHub, click "Use this template" to create your own repository from
+it. Then clone that repository and serve the site:
+
+```bash
+balzac serve site preview
+```
+
+The rest of this article builds a site by hand instead, to show what one
+is made of.
+
 ## Create a site
 
 A site is a folder with three things in it:
@@ -95,3 +113,5 @@ The browser does not reload by itself: refresh the page to see a change.
   sitemap and an RSS feed.
 - [Command reference](commands.html) details `build` and
   `serve`.
+- [The theme of this site](theme.html) shows what its templates
+  and stylesheet add to a page.

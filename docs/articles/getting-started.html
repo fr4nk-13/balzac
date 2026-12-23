@@ -80,6 +80,18 @@ dune build
 dune install
 </code></pre>
 <p>After that, the <code>balzac</code> command is available in your opam switch.</p>
+<h2 id="start-from-a-ready-made-site"><a class="anchor" aria-hidden="true" href="#start-from-a-ready-made-site"></a>Start from a ready-made site</h2>
+<p>The quickest way to a real site is
+<a href="https://github.com/fr4nk-13/balzac-starter">balzac-starter</a>: a theme, a
+blog, a tags page, an RSS feed, a sitemap, and a GitHub Action that
+publishes the site on GitHub Pages. You can
+<a href="https://fr4nk-13.github.io/balzac-starter/">see it online</a>.</p>
+<p>On GitHub, click &quot;Use this template&quot; to create your own repository from
+it. Then clone that repository and serve the site:</p>
+<pre><code class="language-bash">balzac serve site preview
+</code></pre>
+<p>The rest of this article builds a site by hand instead, to show what one
+is made of.</p>
 <h2 id="create-a-site"><a class="anchor" aria-hidden="true" href="#create-a-site"></a>Create a site</h2>
 <p>A site is a folder with three things in it:</p>
 <pre><code class="language-text">my-site/
@@ -129,6 +141,8 @@ receives.</li>
 sitemap and an RSS feed.</li>
 <li><a href="commands.html">Command reference</a> details <code>build</code> and
 <code>serve</code>.</li>
+<li><a href="theme.html">The theme of this site</a> shows what its templates
+and stylesheet add to a page.</li>
 </ul>
 
             </div>

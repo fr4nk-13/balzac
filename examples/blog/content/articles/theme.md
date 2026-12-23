@@ -9,6 +9,8 @@ tags: [article, templates, theme]
 balzac has no theme of its own: it only runs your templates. This site,
 which is `examples/blog` in the sources, comes with templates, a
 stylesheet and two small scripts that you can copy as a starting point.
+[balzac-starter](https://github.com/fr4nk-13/balzac-starter) is a site
+with this theme, ready to be used.
 
 This page shows what they give you.
 

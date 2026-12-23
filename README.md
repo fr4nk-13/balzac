@@ -45,12 +45,21 @@ The [user guide](https://fr4nk-13.github.io/balzac/articles.html)
 covers pages, templates, and recipes for a tag page, a sitemap and an
 RSS feed.
 
+## Start a site
+
+[balzac-starter](https://github.com/fr4nk-13/balzac-starter) is a site
+ready to be built: a theme, a blog, a tags page, an RSS feed, a sitemap,
+and a GitHub Action that publishes it on GitHub Pages. Create your
+repository from it with the "Use this template" button.
+
 ## Made with balzac
 
 - [The user guide](https://fr4nk-13.github.io/balzac/)
   ([sources](examples/blog))
 - [fr4nk13.fr](https://fr4nk13.fr), a personal blog
   ([sources](https://github.com/fr4nk-13/fr4nk13.fr))
+- [The starter site](https://fr4nk-13.github.io/balzac-starter/)
+  ([sources](https://github.com/fr4nk-13/balzac-starter))
 
 Built a site with balzac? Open a pull request to add it here.
 
