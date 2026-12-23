@@ -58,6 +58,7 @@ tags: [article, news]
 | `title`    | yes      | The title of the page                         |
 | `template` | yes      | The file in `templates/` that wraps the page  |
 | `output`   | no       | Where to write the page, instead of the default |
+| `draft`    | no       | `true` for a page that is not ready to publish |
 | any other  | no       | Passed to the template under the same name    |
 
 You are free to invent keys. `order`, `date`, `tags` and `description` on this site
@@ -74,6 +75,23 @@ output: "feed.xml"
 
 The path starts at the root of the site, and must name a file inside it:
 `/feed.xml`, `../feed.xml` and `feeds/` are refused.
+
+### Drafts
+
+A page that is not finished can be marked as a draft:
+
+```yaml
+draft: true
+```
+
+`balzac build` then leaves it out: the page is not written, and it is
+absent from the `pages` list, so no index, feed or sitemap mentions it.
+`balzac serve` always shows drafts, and `balzac build --drafts` builds
+them too.
+
+A draft that was already written stays in the output folder, since
+nothing is deleted there. Do not publish a folder that `serve` or
+`build --drafts` wrote to.
 
 ### YAML pitfalls
 

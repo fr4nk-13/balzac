@@ -4,13 +4,21 @@ open Cmdliner
 open Balzac
 open Balzac.Syntax
 
-(** [build ?base_url ~input_dir ~output_dir ()] builds the site of [input_dir]
-    in [output_dir].
+(** [must_render draft_flag page] is [true] if [page] belongs to the site: it is
+    not a draft, or [draft_flag] asks for the drafts too. *)
+let must_render draft_flag page =
+  draft_flag || not page.Page.front_matter.known_attributes.draft
+
+(** [build ?base_url ~input_dir ~output_dir ~draft_flag ()] builds the site of
+    [input_dir] in [output_dir].
 
     The site is read from [config.yml], [content/] and [templates/] in
     [input_dir]. [base_url] replaces the base URL of the configuration. A base
-    URL always ends with [/]: one is added when it is missing. *)
-let build ?base_url ~input_dir ~output_dir () =
+    URL always ends with [/]: one is added when it is missing.
+
+    Draft pages are left out, unless [draft_flag] is [true]: they are not
+    written, and the other pages do not see them in [pages]. *)
+let build ?base_url ~input_dir ~output_dir ~draft_flag () =
   let input_dir = Fpath.normalize input_dir in
   let output_dir = Fpath.normalize output_dir in
 
@@ -30,16 +38,18 @@ let build ?base_url ~input_dir ~output_dir () =
   in
 
   let* pages = Load.of_files ~content_dir ~base_url page_paths in
+  let pages = List.filter (must_render draft_flag) pages in
   let* pages = Render.pages ~templates_dir ~base_url pages in
 
   let* () = Store.statics ~content_dir ~output_dir static_paths in
   let* () = Store.pages ~output_dir pages in
   Ok ()
 
-(** [run input_dir output_dir] builds the site, reports the outcome and is the
-    exit code of the command. *)
-let run input_dir output_dir =
-  match build ~input_dir ~output_dir () with
+(** [run input_dir output_dir draft_flag] builds the site, with its draft pages
+    if [draft_flag] is [true], reports the outcome and is the exit code of the
+    command. *)
+let run input_dir output_dir draft_flag =
+  match build ~input_dir ~output_dir ~draft_flag () with
   | Ok () ->
       Printf.printf "✨ Build finished with success!\n";
       Cmd.Exit.ok
@@ -52,4 +62,4 @@ let cmd =
   let open Args in
   Cmd.v
     (Cmd.info "build" ~doc:"Build the blog")
-    Term.(const run $ input_dir $ output_dir)
+    Term.(const run $ input_dir $ output_dir $ draft_flag)

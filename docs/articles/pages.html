@@ -124,6 +124,11 @@ tags: [article, news]
 <td>Where to write the page, instead of the default</td>
 </tr>
 <tr>
+<td><code>draft</code></td>
+<td>no</td>
+<td><code>true</code> for a page that is not ready to publish</td>
+</tr>
+<tr>
 <td>any other</td>
 <td>no</td>
 <td>Passed to the template under the same name</td>
@@ -137,6 +142,17 @@ are ordinary keys that its templates happen to use.</p>
 </code></pre>
 <p>The path starts at the root of the site, and must name a file inside it:
 <code>/feed.xml</code>, <code>../feed.xml</code> and <code>feeds/</code> are refused.</p>
+<h3 id="drafts"><a class="anchor" aria-hidden="true" href="#drafts"></a>Drafts</h3>
+<p>A page that is not finished can be marked as a draft:</p>
+<pre><code class="language-yaml">draft: true
+</code></pre>
+<p><code>balzac build</code> then leaves it out: the page is not written, and it is
+absent from the <code>pages</code> list, so no index, feed or sitemap mentions it.
+<code>balzac serve</code> always shows drafts, and <code>balzac build --drafts</code> builds
+them too.</p>
+<p>A draft that was already written stays in the output folder, since
+nothing is deleted there. Do not publish a folder that <code>serve</code> or
+<code>build --drafts</code> wrote to.</p>
 <h3 id="yaml-pitfalls"><a class="anchor" aria-hidden="true" href="#yaml-pitfalls"></a>YAML pitfalls</h3>
 <blockquote>
 <p>Put quotes around dates, and around the words <code>y</code>, <code>n</code>, <code>yes</code>, <code>no</code>,

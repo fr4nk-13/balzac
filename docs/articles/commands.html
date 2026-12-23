@@ -68,12 +68,14 @@
                 <p>balzac has two commands. Both take the site folder, then the output
 folder.</p>
 <h2 id="build"><a class="anchor" aria-hidden="true" href="#build"></a>build</h2>
-<pre><code class="language-bash">balzac build SITE OUTPUT
+<pre><code class="language-bash">balzac build SITE OUTPUT [--drafts]
 </code></pre>
 <p>Reads <code>SITE/config.yml</code>, converts every page of <code>SITE/content/</code> with the
 templates of <code>SITE/templates/</code>, and writes the result to <code>OUTPUT</code>.</p>
 <p>The output folder is created if needed. Existing files are overwritten,
 but nothing is deleted.</p>
+<p><a href="pages.html#drafts">Draft pages</a> are left out, unless you pass <code>-d</code> or
+<code>--drafts</code>.</p>
 <h2 id="serve"><a class="anchor" aria-hidden="true" href="#serve"></a>serve</h2>
 <pre><code class="language-bash">balzac serve SITE OUTPUT [--host ADDR] [--port PORT]
 </code></pre>
@@ -99,6 +101,7 @@ file of <code>SITE</code> changes. It is meant for writing, not for hosting.</p>
 <ul>
 <li>The <code>base-url</code> of <code>config.yml</code> is replaced by the address of the local
 server, so links between pages stay on your machine.</li>
+<li>Draft pages are always built.</li>
 <li>A build that fails prints its error in the terminal. The last good
 version keeps being served.</li>
 <li>The browser is not reloaded for you.</li>

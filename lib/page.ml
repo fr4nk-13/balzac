@@ -21,6 +21,7 @@ type known_attributes = {
   title : string;
   template : string;
   output : Path.t option;
+  draft : bool; [@default false]
 }
 [@@deriving yaml ~skip_unknown]
 

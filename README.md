@@ -61,7 +61,6 @@ Built a site with balzac? Open a pull request to add it here.
 - [ ] Clean the output folder, so that deleted pages do not stay in it
 - [ ] Reload the browser when `serve` rebuilds the site
 - [ ] A `--base-url` option on `build`, to publish to several addresses
-- [ ] Drafts: pages that `serve` shows and `build` leaves out
 - [ ] Build the list of pages once, not once per rendered page
 - [ ] Publish the guide from a GitHub Action instead of committing `docs/`
 - [ ] ...

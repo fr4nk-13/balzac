@@ -23,15 +23,18 @@ let list_files dir =
       Format.eprintf "⚠️ impossible to list dir %a: %s\n%!" Fpath.pp dir msg;
       []
 
-(** [watch ~input_dir ~output_dir ~base_url files] rebuilds the site each time a
-    file of [input_dir] is added, removed or modified. [files] is the last known
-    state of [input_dir], as given by {!list_files}.
+(** [watch ~input_dir ~output_dir ~base_url files] rebuilds the site, draft
+    pages included, each time a file of [input_dir] is added, removed or
+    modified. [files] is the last known state of [input_dir], as given by
+    {!list_files}.
 
     It looks for changes every half second and never returns. *)
 let rec watch ~input_dir ~output_dir ~base_url files =
   let updated_files = list_files input_dir in
   if updated_files <> files then
-    begin match Build.build ~input_dir ~output_dir ~base_url () with
+    begin match
+      Build.build ~input_dir ~output_dir ~base_url ~draft_flag:true ()
+    with
     | Ok () -> Printf.printf "✅ Build successful\n%!"
     | Error (`Msg msg) -> Printf.eprintf "💥 An error occurred: %s\n%!" msg
     end;

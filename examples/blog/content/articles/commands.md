@@ -12,7 +12,7 @@ folder.
 ## build
 
 ```bash
-balzac build SITE OUTPUT
+balzac build SITE OUTPUT [--drafts]
 ```
 
 Reads `SITE/config.yml`, converts every page of `SITE/content/` with the
@@ -20,6 +20,9 @@ templates of `SITE/templates/`, and writes the result to `OUTPUT`.
 
 The output folder is created if needed. Existing files are overwritten,
 but nothing is deleted.
+
+[Draft pages](pages.html#drafts) are left out, unless you pass `-d` or
+`--drafts`.
 
 ## serve
 
@@ -39,6 +42,7 @@ While serving:
 
 - The `base-url` of `config.yml` is replaced by the address of the local
   server, so links between pages stay on your machine.
+- Draft pages are always built.
 - A build that fails prints its error in the terminal. The last good
   version keeps being served.
 - The browser is not reloaded for you.

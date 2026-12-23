@@ -15,3 +15,7 @@ let output_dir =
     required
     & pos 1 (some Converters.fpath) None
     & info [] ~docv:"DIR" ~doc:"Output directory")
+
+(** Whether draft pages are built too. *)
+let draft_flag =
+  Arg.(value & flag & info [ "d"; "drafts" ] ~doc:"Include draft pages")

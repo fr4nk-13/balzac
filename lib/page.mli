@@ -20,6 +20,9 @@ type known_attributes = {
   output : Fpath.t option;
       (** Where the page is written, relative to the output directory, when the
           default location does not fit. See {!t.output_path}. *)
+  draft : bool;
+      (** Whether the page is still being written. It is [false] when the
+          attribute is missing. *)
 }
 (** The front matter attributes balzac itself reads. [title] and [template] are
     required. *)
